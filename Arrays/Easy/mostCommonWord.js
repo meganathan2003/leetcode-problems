@@ -1,32 +1,37 @@
+
 /**
  * @param {string} paragraph
  * @param {string[]} banned
  * @return {string}
  */
-var mostCommonWord = function(paragraph, banned) {
-    
+var mostCommonWord = function (paragraph, banned) {
 
-	const bannedWord = banned[0];
-	const words = paragraph.toLowerCase()..replace(/[.,!?;:]/g, "").split(/\s+/);
+    const bannedSet = new Set(banned);
 
-	const wordCount = new Map();
+    const words = paragraph
+        .toLowerCase()
+        .match(/[a-z]+/g);
 
+    const wordCount = new Map();
 
-	for(const word of words){
-		wordCount.set(word,(wordCount.get(word) ?? 0) + 1);
-	}
+    let maxCount = 0;
+    let result = "";
 
+    for (const word of words) {
 
-	const sortedMap = new Map([...wordCount.entries((a,b) => b[1] - a[1])]);
+        if (bannedSet.has(word)) {
+            continue;
+        }
 
-	for(const word : sortedMap){
-		if(word !== bannedWord) return word.toLowerCase();
-	}
+        const count = (wordCount.get(word) ?? 0) + 1;
 
-	return words;
+        wordCount.set(word, count);
 
+        if (count > maxCount) {
+            maxCount = count;
+            result = word;
+        }
+    }
+
+    return result;
 };
-
-const paragraph = "Bob hit a ball, the hit BALL flew far after it was hit.";
-const banned = ["hit"];
-console.log(mostCommonWord(paragraph,banned));
