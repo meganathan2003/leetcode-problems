@@ -7,6 +7,8 @@ var arraySign = function (nums) {
     if (!nums.length) return 0;
 
     let sign = -1;
+    let length = nums.length;
+
 
     for (let num of nums) {
         if (num === 0) return 0;
@@ -17,3 +19,6 @@ var arraySign = function (nums) {
     return sign;
 };
 console.log(arraySign([1, 5, 1, 2, -3]));
+
+
+
