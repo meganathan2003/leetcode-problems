@@ -16,8 +16,8 @@ var shortestToChar = function (s, c) {
 
             if (s[j] === c) {
 
-                let distance = Math.abs(i - j);
-                if (distance < minimumDistance) { 
+                let distance = Math.abs(i - j); // 0 - 5 = 5 
+                if (distance < minimumDistance) {  // 5 < 3 
                     minimumDistance = distance;
                 }
             }
