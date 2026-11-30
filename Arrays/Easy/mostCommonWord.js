@@ -8,9 +8,7 @@ var mostCommonWord = function (paragraph, banned) {
 
     const bannedSet = new Set(banned);
 
-    const words = paragraph
-        .toLowerCase()
-        .match(/[a-z]+/g);
+    const words = paragraph.toLowerCase().match(/[a-z]+/g);
 
     const wordCount = new Map();
 
