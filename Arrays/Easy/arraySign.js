@@ -16,6 +16,7 @@ var arraySign = function (nums) {
         if (num < 0) sign *= -1;
     }
 
+
     return sign;
 };
 console.log(arraySign([1, 5, 1, 2, -3]));
