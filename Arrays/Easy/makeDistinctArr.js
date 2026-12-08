@@ -12,7 +12,7 @@ function distinctArray(nums) {
             set.add(Number(str));
         }
     }
-    return [...set].sort((a, b) => b - a);
+    return [...set].sort((a, b) => a - b);
 
 }
 
