@@ -13,6 +13,7 @@ var createCounter = function (init) {
         },
         decrement() {
             if (this.count <= 0) {
+                this.count--;
                 return this.count;
             }
             this.count--;
