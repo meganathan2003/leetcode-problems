@@ -22,6 +22,7 @@ class LinkedList {
     // first set the head vanthu null
     constructor() {
         this.head = null;
+
     }
 
     append(value) {
@@ -35,7 +36,6 @@ class LinkedList {
 
         else {
             let current = this.head;
-
             while (current.next != null) {
                 current = current.next;
             }
@@ -43,6 +43,32 @@ class LinkedList {
             current.next = newNode;
         }
     }
+
+
+    // add the element ine the first 
+    addFirst(data) {
+
+        // create a new node 
+        let newNode = new Node(data);
+        newNode.next = this.head;
+        this.head = newNode;
+
+    }
+
+
+    // Now delete the element from the linkedlist
+    delete(data) {
+        let current = this.head;
+
+        while (current.next !== null && current.next.data !== data) {
+            current = current.next;
+        }
+
+        if (current.next !== null) {
+            current.next = current.next.next;
+        }
+    }
+
 
     printList() {
 
