@@ -10,7 +10,7 @@ var semiOrderedPermutation = function (nums) {
     let oneIndex = nums.indexOf(1); // 3
     let nIndex = nums.indexOf(nums.length); // 1
 
-    // 2 + (4 - 1 - 1) = 2 + 2 = 4
+    // 3 + (4 - 1 - 1) = 3 + 2 = 5
     let ops = oneIndex + (nums.length - nIndex - 1);    
 
     if (oneIndex > nIndex) { // 3 > 1
