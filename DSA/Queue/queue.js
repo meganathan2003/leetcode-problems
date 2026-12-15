@@ -6,10 +6,7 @@
  * 1. and we will use the rear and front
  * @author Meganathan
  * 
- */
-
-
-
+ */ 
 class Queue {
     #front;
     #rear;
