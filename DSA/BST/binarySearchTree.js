@@ -20,6 +20,8 @@ class BinaryTree {
     constructor() {
         // root of a binary search tree
         this.root = null;
+
+        
     }
 
 
