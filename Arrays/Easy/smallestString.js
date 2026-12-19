@@ -3,6 +3,9 @@
  * @return {string}
  */
 var smallestString = function (s) {
+
+
+    
     let arr = s.split("");
 
     let i = 0;
