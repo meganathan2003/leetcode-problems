@@ -5,23 +5,32 @@ class Solution {
      */
     longestConsecutive(nums) {
 
-        let numSet = new Set(nums);
-        let longestStreak = 0;
+        var longestConsecutive = function (nums) {
+            let set = new Set(nums);
+            let longest = 0;
 
-        for (let num of numSet) {
-            if (!numSet.has(num - 1)) {
-                let currentNum = num;
-                let currentStreak = 1;
+            for (let num of set) {
+                if (!set.has(num - 1)) {
+                    let count = 1;
+                    let current = num;
 
-                while (numSet.has(currentNum + 1)) {
-                    currentNum += 1;
-                    currentStreak += 1;
+                    while (set.has(current + 1)) {
+                        current++;
+                        count++;
+                    }
+
+                    longest = Math.max(longest, count);
                 }
-
-                longestStreak = Math.max(longestStreak, currentStreak);
             }
-        }
 
-        return longestStreak;
+            return longest;
+        };
+
+
+
     }
-}
+};
+
+const soln = new Solution;
+console.log(soln.longestConsecutive());
+
